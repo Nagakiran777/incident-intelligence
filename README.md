@@ -29,7 +29,7 @@ An interactive IT operations analytics platform that connects directly to **Serv
 The project is organized using a clean, modular service architecture so every part is easy to understand and maintain:
 
 ```text
-it_incident_dashboard/
+incident_intelligence/
 ├── .env                              # Your private ServiceNow credentials (never push to GitHub!)
 ├── .gitignore                        # Keeps passwords, venv, and local data out of GitHub
 ├── requirements.txt                  # List of Python libraries needed to run the app
