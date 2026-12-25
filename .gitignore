@@ -1,0 +1,15 @@
+# Credentials & secrets
+.env
+
+# Virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Local data & generated outputs
+data/master/
+*.xlsx
+*.csv
+*.docx
+*.pbip
+*.pbix
