@@ -112,8 +112,7 @@ Replace `<your-instance-name>` with your actual ServiceNow subdomain (for exampl
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/Nagakiran777/incident-intelligence
 ```
 
 ### 2. Create and Activate a Virtual Environment (`venv`)
