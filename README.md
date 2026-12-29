@@ -8,6 +8,7 @@ An interactive IT operations analytics platform that connects directly to **Serv
 
 * [📌 About & Key Features](#-about--key-features)
 * [📂 Project Structure & File Roles](#-project-structure--file-roles)
+* [🧪 Demo Data Included (Preview Mode)](#-demo-data-included-preview-mode)
 * [🔗 ServiceNow Connection & Role Setup](#-servicenow-connection--role-setup)
 * [⚙️ Local Setup & Installation](#%EF%B8%8F-local-setup--installation)
 * [🛡️ GitHub Security Checklist](#%EF%B8%8F-github-security-checklist)
@@ -29,15 +30,15 @@ An interactive IT operations analytics platform that connects directly to **Serv
 The project is organized using a clean, modular service architecture so every part is easy to understand and maintain:
 
 ```text
-incident_intelligence/
+it_incident_dashboard/
 ├── .env                              # Your private ServiceNow credentials (never push to GitHub!)
-├── .gitignore                        # Keeps passwords, venv, and local data out of GitHub
+├── .gitignore                        # Keeps passwords and venv out of GitHub
 ├── requirements.txt                  # List of Python libraries needed to run the app
 ├── app.py                            # Main dashboard interface, navigation, charts, and filters
 ├── README.md                         # Project documentation and setup guide
 ├── data/
 │   └── master/
-│       └── total_incident_data.xlsx  # Master incident database created & updated by the app
+│       └── total_incident_data.xlsx  # Bundled demo data (replace or delete to use live data)
 └── services/
     ├── __init__.py                   # Marks the services folder as a Python package
     ├── config.py                     # Central settings, file paths, and ServiceNow field mappings
@@ -66,9 +67,33 @@ incident_intelligence/
 
 ---
 
+## 🧪 Demo Data Included (Preview Mode)
+
+To help anyone explore the dashboard immediately after cloning the repository—without needing ServiceNow credentials first—this project includes a **sample demo dataset** at:
+
+```text
+data/master/total_incident_data.xlsx
+```
+
+### How to Switch to Your Own Real Data
+
+You have three easy options:
+
+1. **Fetch Live Data from ServiceNow:**
+   * Delete `data/master/total_incident_data.xlsx`.
+   * Configure your ServiceNow credentials in `.env` (see [ServiceNow Connection & Role Setup](#-servicenow-connection--role-setup)).
+   * Run `streamlit run app.py`. The app will automatically detect that the file is missing, ask you to choose a date range (defaulting to the **last 3 complete months**), download your real incidents, and create a fresh `total_incident_data.xlsx`.
+2. **Replace with Your Existing Master File:**
+   * Copy your own Excel file into `data/master/` and name it **`total_incident_data.xlsx`** (replacing the demo file).
+   * Refresh or restart the dashboard to immediately view your data.
+3. **Upload Temporarily in the Sidebar:**
+   * Keep the demo file as-is and use the **Optional: Upload custom Excel / CSV** uploader in the sidebar to inspect another file. If your column names are different, use the **Data Sync & Schema Config** page to map them.
+
+---
+
 ## 🔗 ServiceNow Connection & Role Setup
 
-Before running the app for the first time, you need a ServiceNow account that is allowed to **read** the `incident` table via the REST API. You can either use an existing account or ask your ServiceNow administrator to create a dedicated integration user.
+Before fetching live data, you need a ServiceNow account that is allowed to **read** the `incident` table via the REST API. You can either use an existing account or ask your ServiceNow administrator to create a dedicated integration user.
 
 ### Step 1: Create or Select a ServiceNow User Account
 
@@ -112,7 +137,8 @@ Replace `<your-instance-name>` with your actual ServiceNow subdomain (for exampl
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Nagakiran777/incident-intelligence
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
 ```
 
 ### 2. Create and Activate a Virtual Environment (`venv`)
@@ -143,9 +169,9 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-### 4. Configure Your `.env` File
+### 4. Configure Your `.env` File *(Required only for live ServiceNow sync)*
 
-Create a file named **`.env`** in the root project folder (next to `app.py`) and paste your ServiceNow details:
+If you want to pull live data from ServiceNow, create a file named **`.env`** in the root project folder (next to `app.py`) and paste your credentials:
 
 ```env
 SN_API_URL=https://your-instance.service-now.com/api/now/table/incident
@@ -153,7 +179,7 @@ SN_USERNAME=your_servicenow_username
 SN_PASSWORD=your_servicenow_password
 ```
 
-> 🔒 **Security Reminder:** Never commit your `.env` file or `data/master/total_incident_data.xlsx` to a public GitHub repository. Add both to `.gitignore`.
+> 🔒 **Security Reminder:** Never commit your `.env` file or real company incident data to a public GitHub repository. Only keep anonymized/demo data tracked in Git.
 
 ### 5. Run the Dashboard
 
@@ -161,22 +187,21 @@ SN_PASSWORD=your_servicenow_password
 streamlit run app.py
 ```
 
-* **First Launch:** If `total_incident_data.xlsx` does not exist yet, the app will prompt you to choose a date range (defaulting to the **last 3 complete months**), download your incidents from ServiceNow, and build the master file automatically.
-* **Future Launches:** The app loads straight into the dashboard. Whenever you want to pull new months or refresh data, open the **Data Sync & Schema Config** page in the sidebar (or click **🔄 Sync ServiceNow Data**).
+* **With Demo Data:** The dashboard opens immediately with sample incidents so you can explore every page and feature right away.
+* **With Live ServiceNow Data:** Delete `data/master/total_incident_data.xlsx`, configure `.env`, and run `streamlit run app.py` to launch the first-time setup picker.
 
 ---
 
 ## 🛡️ GitHub Security Checklist
 
-Before running `git push`, create a `.gitignore` file in the root folder with the following entries so passwords and company incident data stay private:
+Before pushing changes to GitHub, make sure your `.gitignore` excludes credentials and virtual environments (while keeping only the demo dataset tracked if desired):
 
 ```gitignore
 .env
 venv/
 __pycache__/
 *.pyc
-data/master/*.xlsx
-*.xlsx
-*.csv
 *.docx
+*.pbip
+*.pbix
 ```
